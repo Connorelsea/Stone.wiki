@@ -11,7 +11,7 @@ File file = new File("/path/to/settings.xml");
 
 if (file.exists() == false)
 {
-    ...
+    //...
 }
 ```
 
@@ -23,11 +23,20 @@ Scanner scanner = new Scanner(System.in);
 System.out.print("First Name: ");
 String firstName = scanner.nextLine();
 			
-etc...
+//etc...
 
 scanner.close();
 ```
 
 ### Property Pool and Templates
 
-After this we will create a template using this data and the Property Pool class. The Property Pool class is used in a very specific way. Its methods are called in a certain order and the class forms your data structure from those instructions. To create a simple Property Pool with a single group, and a single property
+After this we will create a template using this data and the Property Pool class. The Property Pool class is used in a very specific way. Its methods are called in a certain order and the class forms your data structure from those instructions. To create a simple Property Pool with a single group, and a single property you would do the following.
+
+```java
+PropertyPool p = new PropertyPool();
+
+p
+    .group("groupName")
+        .property("propertyName", "defaultValue", "currentValue")
+    .end();
+```
