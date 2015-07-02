@@ -1,6 +1,8 @@
 # What is Stone?
 Stone is a library built on Java 8 and functional concepts that simplifies the process of storing and retrieving simple text based data intended to store program settings. Stone allows you to create data templates, storing default and current values. These templates can be altered during runtime, saved to the system, and loaded back in at the start of your program. The idea this library implements is common in desktop applications, and implementing it over and over again using the Java standard library XML tools can be a pain. Code using the standard library is typically hundreds of lines longer than its Stone equivalent, making Stone a perfect tool for rapid development and easy prototyping.
 
+# Guide
+
 ### Files and Setup
 In this example, we will say our program is a simple game client. We want to store the user's information like their username and age, a few UI related settings, and the path that they specified for their saved game files.
 
@@ -28,6 +30,8 @@ String firstName = scanner.nextLine();
 scanner.close();
 ```
 
+---
+
 ### Property Pool and Template Basics
 
 After this we will create a template using this data and the Property Pool class. The Property Pool class is used in a very specific way. Its methods are called in a certain order and the class forms your data structure from those instructions. To create a simple Property Pool with a single group, and a single property you would do the following.
@@ -40,6 +44,8 @@ p
         .property("propertyName", "defaultValue", "currentValue")
     .end();
 ```
+
+---
 
 ### Property Pool and Template Details
 
@@ -65,26 +71,30 @@ p
     .end()
 ```
 
+---
+
 ### Property Names, Values, and Types
 Each Property Element, which includes normal Properties and Property Groups, has both a name and a type. Properties differ from Property Groups in that only Properties are able to have a value, and only Property Groups are allowed to have children.
 
-#### Name
+##### Name
 The name is inteded to be a specific and indetifying ID. Though possible, it not recommended that these be repeating. An example of names would be "userFirstName" or "gameSavePath".
 
  _Some features of the program, like traversing the entire Property Pool to find an element of a certain name, may assume multiples may not exist and simply return the first one. Methods are provided to accomodate for repeating names._
 
-#### Value
+##### Value
 A value is what your setting is storing. For example, the value of a Property with the name "userFirstName" may be "Michael".
 
-#### Types
+##### Types
 Types are similar to names, but are repeating. They are used to group together Property Element of the same type. For example, the types of two Properties named "userFirstName" and "userLastName" may both have type "userInfo".
+
+---
 
 ### Viewing the Property Pool Structure
 
 The property pool includes multiple methods that help visualize the data you have created. 
 
-#### p.show()
+##### p.show()
 Shows the stacked data that represents the current state of the Property Pool. This format is easily readable and represents what you will be dealing with when traversing, filtering, and searching for properties in the Property Pool.
 
-#### p.showXML()
+##### p.showXML()
 Fully converts the Propery Pool to an XML document and then displays the formatted output of that conversion. Using this for debugging should only be considered in dire situations since it is harder to read and less closer the the theoretical data than using `p.show()` would be.
