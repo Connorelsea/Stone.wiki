@@ -6,6 +6,15 @@ In this example, we will say our program is a simple game client. We want to sto
 
 To start off, we will check whether or not the desired Stone file exists. Depending on the structure and location of the rest of the stored data of your application, this step could differ depending on your needs. In this case, if the file does not exist, it indicates that this person may be a first time user, if the file does exist, we can read in its data.
 
+```java
+File file = new File("/path/to/settings.xml");
+
+if (file.exists() == false)
+{
+    ...
+}
+```
+
 If the file test indicates its their first time using the program, in this case you'd want to gather needed information through some kind of setup wizard.
 
 ```java
