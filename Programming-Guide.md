@@ -40,3 +40,5 @@ p
         .property("propertyName", "defaultValue", "currentValue")
     .end();
 ```
+
+Each action method returns a Property Pool object so that methods can be chained in this manner.
