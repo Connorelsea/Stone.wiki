@@ -15,7 +15,7 @@ if (file.exists() == false)
 }
 ```
 
-If the file test indicates its their first time using the program, in this case you'd want to gather needed information through some kind of setup wizard.
+If the file test indicates its their first time using the program, in this case you'd want to gather needed information through some kind of setup wizard. _Which will most likely be a bit more complicated than the following!_
 
 ```java
 Scanner scanner = new Scanner(System.in);
