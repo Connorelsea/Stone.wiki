@@ -8,7 +8,7 @@ To start off, we will check whether or not the desired Stone file exists. Depend
 
 If the file test indicates its their first time using the program, in this case you'd want to gather needed information through some kind of setup wizard.
 
-```
+```java
 Scanner scanner = new Scanner(System.in);
 			
 System.out.print("First Name: ");
