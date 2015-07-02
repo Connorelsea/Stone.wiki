@@ -79,13 +79,40 @@ Each Property Element, which includes normal Properties and Property Groups, has
 ##### Name
 The name is inteded to be a specific and indetifying ID. Though possible, it not recommended that these be repeating. An example of names would be "userFirstName" or "gameSavePath".
 
+The name is typically passed in as the first argument to a Property Element.
+
+```java
+p
+    .group("groupName")
+        .property("propertyName", "propertyValue")
+    .end()
+```
+
  _Some features of the program, like traversing the entire Property Pool to find an element of a certain name, may assume multiples may not exist and simply return the first one. Methods are provided to accomodate for repeating names._
 
 ##### Value
-A value is what your setting is storing. For example, the value of a Property with the name "userFirstName" may be "Michael".
+A value is what your setting is storing. For example, the value of a Property with the name "userFirstName" may be "Michael". Only Properties have values; Property Groups do not.
 
 ##### Types
 Types are similar to names, but are repeating. They are used to group together Property Element of the same type. For example, the types of two Properties named "userFirstName" and "userLastName" may both have type "userInfo".
+
+To apply a type, simply call the type method. It will add a type to the last thing that was created. Formatting type calls such that they are on the same line, behind a Property or Property Group creation call makes for the best reading experience.
+
+```java
+p
+    .group("userGroup")
+        .property("firstName", "Michael").type("userInfo")
+    .end()
+```
+
+Applying a type to a group is also possible and is just as easy.
+
+```java
+p
+    .group("groupName").type("userGroup")
+        // etc...
+    .end().
+```
 
 ---
 
